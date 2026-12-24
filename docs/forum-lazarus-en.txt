@@ -1,0 +1,47 @@
+SUBJECT: Lsp4Lazarus: compiler errors in the editor while you type
+
+Hi everyone,
+
+I also use Delphi, and what I missed most in Lazarus was seeing errors while typing, without having to compile. I couldn't find a package that did this inside the IDE, so I made one: [b]Lsp4Lazarus[/b].
+
+[code=pascal]
+  i := 'abc';    Incompatible types: got "Constant String" expected "LongInt"
+[/code]
+
+[img]https://raw.githubusercontent.com/Rtrevisan20/Lsp4Lazarus/main/docs/images/demo.gif[/img]
+
+The wrong token gets a red underline and the message is shown at the end of the same line. The message is only painted, it never becomes part of your code. Once you fix the error, it goes away by itself.
+
+[b]What it does[/b]
+[list]
+[li]Shows the real messages of FPC, using the options of your project or package[/li]
+[li]Takes unsaved changes into account, including those in other open units[/li]
+[li]Lists the errors of the open files; double-click to jump to the line[/li]
+[li]Shows the full message when the mouse is over the error[/li]
+[li]Lets you choose the delay and what to show: errors, warnings or everything[/li]
+[li]Never writes to your project folders: checks run in a temporary folder[/li]
+[/list]
+
+[b]How it works[/b]
+The IDE package is an LSP client. It talks to a fork of genericptr's [url=https://github.com/genericptr/pascal-language-server]pascal-language-server[/url] (pasls), to which I added an option that runs the compiler in the background. Many thanks to the authors of that project and of CodeTools.
+
+[b]How fast is it?[/b]
+I tried it on a package ported from Delphi, with 56 units and about 60,000 lines. After the typing pause (500 ms by default), errors typically show up in about 0.25 s, and in about 1 s in the worst case. There were no false errors in the units of that package.
+
+[b]Current limits[/b]
+[list]
+[li]Only tested on Windows 11, with Lazarus 4.8 and FPC 3.2.2. Reports from Linux and macOS are very welcome[/li]
+[li]You have to compile pasls yourself; the README explains how[/li]
+[li]New files are checked only after they are saved for the first time[/li]
+[li]Include files are checked only through the units that use them[/li]
+[/list]
+
+[b]Links[/b]
+Package (MIT): [url]https://github.com/Rtrevisan20/Lsp4Lazarus[/url]
+Server (GPL-3.0), branch fpc-diagnostics: [url]https://github.com/Rtrevisan20/pascal-language-server/tree/fpc-diagnostics[/url]
+
+The package is available in English and Brazilian Portuguese, and translations are welcome. The code was written with the help of AI (Claude Code, Claude Opus 5.6 model) and tested in the IDE.
+
+One question: I saw that the Free Pascal Foundation had a project called "LSP server support for Lazarus IDE". Does anyone know its status? I would be glad to avoid duplicated work.
+
+If you see an error that the compiler doesn't report, please send me the message and the piece of code. Feedback and contributions are welcome!

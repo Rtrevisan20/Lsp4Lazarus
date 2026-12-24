@@ -1,0 +1,47 @@
+ASSUNTO: Lsp4Lazarus: erros do compilador no editor enquanto você digita
+
+Olá, pessoal!
+
+Também uso o Delphi, e o que mais me fazia falta no Lazarus era ver os erros enquanto digito, sem precisar compilar. Não encontrei um pacote que fizesse isso dentro da IDE, então fiz um: o [b]Lsp4Lazarus[/b].
+
+[code=pascal]
+  i := 'abc';    Incompatible types: got "Constant String" expected "LongInt"
+[/code]
+
+[img]https://raw.githubusercontent.com/Rtrevisan20/Lsp4Lazarus/main/docs/images/demo.gif[/img]
+
+O trecho errado fica com sublinhado vermelho, e a mensagem aparece no fim da própria linha. Ela é só desenhada, nunca entra no código. Quando você corrige o erro, ela some sozinha.
+
+[b]O que ele faz[/b]
+[list]
+[li]Mostra as mensagens reais do FPC, com as opções do seu projeto ou pacote[/li]
+[li]Considera o que ainda não foi salvo, inclusive nas outras units abertas[/li]
+[li]Lista os erros dos arquivos abertos; o duplo clique vai até a linha[/li]
+[li]Mostra a mensagem completa ao parar o mouse sobre o erro[/li]
+[li]Permite escolher a pausa e o que mostrar: erros, avisos ou tudo[/li]
+[li]Não grava nada nas pastas do projeto: a verificação usa uma pasta temporária[/li]
+[/list]
+
+[b]Como funciona[/b]
+O pacote da IDE é um cliente LSP. Ele conversa com um fork do [url=https://github.com/genericptr/pascal-language-server]pascal-language-server[/url] (pasls), do genericptr, em que acrescentei uma opção que executa o compilador em segundo plano. Muito obrigado aos autores desse projeto e do CodeTools.
+
+[b]É rápido?[/b]
+Testei em um pacote adaptado do Delphi, com 56 units e cerca de 60 mil linhas. Depois da pausa na digitação (500 ms por padrão), o erro costuma aparecer em cerca de 0,25 s, e em cerca de 1 s no pior caso. Não houve erro falso nas units desse pacote.
+
+[b]Limites atuais[/b]
+[list]
+[li]Só foi testado no Windows 11, com Lazarus 4.8 e FPC 3.2.2. Relatos de Linux e macOS são muito bem-vindos[/li]
+[li]É preciso compilar o pasls; o README explica como[/li]
+[li]Arquivos novos só são verificados depois de salvos pela primeira vez[/li]
+[li]Includes só são verificados pelas units que os usam[/li]
+[/list]
+
+[b]Links[/b]
+Pacote (MIT): [url]https://github.com/Rtrevisan20/Lsp4Lazarus[/url]
+Servidor (GPL-3.0), branch fpc-diagnostics: [url]https://github.com/Rtrevisan20/pascal-language-server/tree/fpc-diagnostics[/url]
+
+O código foi escrito com a ajuda de IA (Claude Code, modelo Claude Opus 5.6) e testado na IDE.
+
+Uma pergunta: vi que a Free Pascal Foundation tinha um projeto chamado "LSP server support for Lazarus IDE". Alguém sabe em que pé está? Seria bom evitar trabalho duplicado.
+
+Se aparecer um erro que o compilador não acusa, me mande a mensagem e o trecho do código. Sugestões e contribuições são bem-vindas!
