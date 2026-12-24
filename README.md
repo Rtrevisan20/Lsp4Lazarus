@@ -108,6 +108,12 @@ Os testes ficam em `tests/Lsp4LazarusTests.lpi`. Os que usam o servidor precisam
 variáveis de ambiente `LSP_TEST_SERVER` (caminho do `pasls`) e `PP` (caminho do `fpc`);
 sem elas, são ignorados.
 
+## Feito com a ajuda de IA
+
+Este plugin foi desenvolvido com a ajuda do
+[Claude Code](https://claude.com/claude-code), da Anthropic, usando o modelo
+**Claude Opus 5.6**.
+
 ## Licença
 
 O Lsp4Lazarus usa a licença [MIT](LICENSE). O servidor `pasls` é um programa separado,
