@@ -13,7 +13,7 @@
       </SearchPaths>
     </CompilerOptions>
     <Description Value="Erros do compilador enquanto se digita, na IDE do Lazarus"/>
-    <License Value="GPL"/>
+    <License Value="MIT"/>
     <Version Minor="1"/>
     <Files>
       <Item>
