@@ -9,7 +9,7 @@ unit Lsp4Lazarus.View.EditorPainter;
 interface
 
 uses
-  Classes, SysUtils, Types, Math, Graphics, LCLType, LCLIntf, SynEdit,
+  Classes, SysUtils, Types, Graphics, LCLType, LCLIntf, SynEdit,
   SynEditMarkup, SynEditMiscClasses, SynEditTypes,
   Lsp4Lazarus.Model.Diagnostic;
 

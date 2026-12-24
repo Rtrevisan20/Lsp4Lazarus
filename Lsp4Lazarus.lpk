@@ -11,6 +11,11 @@
         <OtherUnitFiles Value="src;src\Model;src\View;src\Controller"/>
         <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
       </SearchPaths>
+      <Other>
+        <CompilerMessages>
+          <IgnoredMessages idx5024="True"/>
+        </CompilerMessages>
+      </Other>
     </CompilerOptions>
     <Description Value="Erros do compilador enquanto se digita, na IDE do Lazarus"/>
     <License Value="MIT"/>

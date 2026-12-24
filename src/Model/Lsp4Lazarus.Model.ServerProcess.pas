@@ -96,6 +96,7 @@ var
   Count: Integer;
   Framer: TLspFramer;
 begin
+  Data := '';
   Framer := TLspFramer.Create;
   try
     try

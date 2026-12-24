@@ -8,7 +8,7 @@ unit Lsp4Lazarus.Model.Diagnostic;
 interface
 
 uses
-  Classes, SysUtils, fgl;
+  Classes, SysUtils, Contnrs;
 
 type
   TLspSeverity = (lsError, lsWarning, lsInformation, lsHint);
@@ -32,13 +32,11 @@ type
     function Edited: Boolean;
   end;
 
-  TLspDiagnosticItems = specialize TFPGObjectList<TLspDiagnostic>;
-
   { TLspDiagnosticList }
 
   TLspDiagnosticList = class
   private
-    FItems: TLspDiagnosticItems;
+    FItems: TObjectList; // de TLspDiagnostic
     function GetCount: Integer;
     function GetItem(AIndex: Integer): TLspDiagnostic;
   public
@@ -128,7 +126,7 @@ end;
 constructor TLspDiagnosticList.Create;
 begin
   inherited Create;
-  FItems := TLspDiagnosticItems.Create(True);
+  FItems := TObjectList.Create(True);
 end;
 
 destructor TLspDiagnosticList.Destroy;
@@ -144,7 +142,7 @@ end;
 
 function TLspDiagnosticList.GetItem(AIndex: Integer): TLspDiagnostic;
 begin
-  Result := FItems[AIndex];
+  Result := TLspDiagnostic(FItems[AIndex]);
 end;
 
 procedure TLspDiagnosticList.Clear;
@@ -183,7 +181,7 @@ begin
   Result := False;
   for i := FItems.Count - 1 downto 0 do
   begin
-    D := FItems[i];
+    D := Items[i];
     if D.Line < AFirstLine then
       Continue;
     // na primeira linha alterada, o texto pode ter ficado (Enter no fim dela)
@@ -211,18 +209,18 @@ begin
   First := nil;
   Others := 0;
   for i := 0 to FItems.Count - 1 do
-    if FItems[i].Line = ALine then
+    if Items[i].Line = ALine then
     begin
       if First = nil then
-        First := FItems[i]
+        First := Items[i]
       else
       begin
         Inc(Others);
         // o mais grave vem primeiro; empatados, o que está mais à esquerda
-        if (FItems[i].Severity < First.Severity)
-          or ((FItems[i].Severity = First.Severity)
-            and (FItems[i].Column < First.Column)) then
-          First := FItems[i];
+        if (Items[i].Severity < First.Severity)
+          or ((Items[i].Severity = First.Severity)
+            and (Items[i].Column < First.Column)) then
+          First := Items[i];
       end;
     end;
   if First = nil then

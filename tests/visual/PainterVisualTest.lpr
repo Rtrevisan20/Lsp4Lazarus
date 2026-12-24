@@ -57,13 +57,16 @@ begin
 end;
 
 function CountColors(A: TBitmap): Integer; // até 50; uma captura vazia tem 1
+type
+  TSeenColors = array[0..49] of LongWord;
 var
   P: PLongWord;
-  Seen: array[0..49] of LongWord;
+  Seen: TSeenColors;
   i, k: Integer;
   Found: Boolean;
 begin
   Result := 0;
+  Seen := Default(TSeenColors);
   P := PLongWord(A.RawImage.Data);
   for i := 0 to Integer(A.RawImage.DataSize div 4) - 1 do
   begin
@@ -154,6 +157,12 @@ begin
   Painter.AddDiagnostic(4, 11, 0, lsWarning, 'Aviso com acentuação: não usado');
 end;
 
+{ Linha da tela, a partir de 1, em que uma linha do texto aparece }
+function ScreenLine(ALine: Integer): Integer;
+begin
+  Result := Editor.TextXYToScreenXY(Point(1, ALine)).Y;
+end;
+
 procedure Run;
 var
   Original: string;
@@ -199,11 +208,11 @@ begin
 
   Editor.LogicalCaretXY := Point(1, 4);
   Editor.CommandProcessor(ecFoldCurrent, '', nil);
-  Report(Editor.RowToScreenRow(9) < 8, 'dobrou_mesmo',
-    'linha 9 na posição ' + IntToStr(Editor.RowToScreenRow(9)));
+  Report(ScreenLine(9) < 9, 'dobrou_mesmo',
+    'linha 9 na posição ' + IntToStr(ScreenLine(9)));
   Check('07_dobrado');
-  Editor.UnfoldAll;
-  Report(Editor.RowToScreenRow(9) = 8, 'desdobrou_mesmo', '');
+  Editor.CommandProcessor(EcUnFoldCurrent, '', nil);
+  Report(ScreenLine(9) = 9, 'desdobrou_mesmo', '');
   Check('08_desdobrado');
 
   Editor.LogicalCaretXY := Point(1, 7);

@@ -421,6 +421,7 @@ var
   Source: TSourceEditorInterface;
   Editor: TCustomSynEdit;
   Painter: TLspEditorPainter;
+  Item: TLspRemoteDiagnostic;
   i, k, Column, EndColumn, Line: Integer;
   Text: string;
 begin
@@ -435,20 +436,20 @@ begin
 
   Document.Diagnostics.Clear;
   Editor := EditorOf(Source);
-  for i := 0 to High(APublished.Items) do
-    if FSettings.Shows(APublished.Items[i].Severity) then
-      with APublished.Items[i] do
-      begin
-        Line := EnsureRange(APublished.Items[i].Line + 1, 1, Max(1, Editor.Lines.Count));
-        Text := '';
-        if Line <= Editor.Lines.Count then
-          Text := Editor.Lines[Line - 1];
-        Column := UTF16ToByteColumn(Text, StartChar);
-        EndColumn := 0;
-        if EndChar > StartChar then
-          EndColumn := UTF16ToByteColumn(Text, EndChar);
-        Document.Diagnostics.Add(Line, Column, EndColumn, Severity, Message, Text);
-      end;
+  for Item in APublished.Items do
+  begin
+    if not FSettings.Shows(Item.Severity) then
+      Continue;
+    Line := EnsureRange(Item.Line + 1, 1, Max(1, Editor.Lines.Count));
+    Text := '';
+    if Line <= Editor.Lines.Count then
+      Text := Editor.Lines[Line - 1];
+    Column := UTF16ToByteColumn(Text, Item.StartChar);
+    EndColumn := 0;
+    if Item.EndChar > Item.StartChar then
+      EndColumn := UTF16ToByteColumn(Text, Item.EndChar);
+    Document.Diagnostics.Add(Line, Column, EndColumn, Item.Severity, Item.Message, Text);
+  end;
 
   // o mesmo arquivo pode estar em mais de uma janela
   for i := 0 to SourceEditorManagerIntf.SourceEditorCount - 1 do

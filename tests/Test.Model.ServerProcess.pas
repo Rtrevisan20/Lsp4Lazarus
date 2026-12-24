@@ -47,7 +47,8 @@ end;
 
 procedure TTestServerProcess.Exited(Sender: TObject);
 begin
-  Inc(FExits);
+  if Sender = FServer then
+    Inc(FExits);
 end;
 
 procedure TTestServerProcess.StartServer;

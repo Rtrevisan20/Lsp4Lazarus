@@ -7,7 +7,7 @@ unit Lsp4Lazarus.Model.Document;
 interface
 
 uses
-  Classes, SysUtils, fgl, LazFileUtils,
+  Classes, SysUtils, Contnrs, LazFileUtils,
   Lsp4Lazarus.Model.Diagnostic, Lsp4Lazarus.Model.Protocol;
 
 type
@@ -25,13 +25,11 @@ type
     destructor Destroy; override;
   end;
 
-  TLspDocumentItems = specialize TFPGObjectList<TLspDocument>;
-
   { TLspDocuments }
 
   TLspDocuments = class
   private
-    FItems: TLspDocumentItems;
+    FItems: TObjectList; // de TLspDocument
     function GetCount: Integer;
     function GetItem(AIndex: Integer): TLspDocument;
   public
@@ -66,7 +64,7 @@ end;
 constructor TLspDocuments.Create;
 begin
   inherited Create;
-  FItems := TLspDocumentItems.Create(True);
+  FItems := TObjectList.Create(True);
 end;
 
 destructor TLspDocuments.Destroy;
@@ -82,7 +80,7 @@ end;
 
 function TLspDocuments.GetItem(AIndex: Integer): TLspDocument;
 begin
-  Result := FItems[AIndex];
+  Result := TLspDocument(FItems[AIndex]);
 end;
 
 function TLspDocuments.Find(const AFileName: string): TLspDocument;
@@ -90,8 +88,8 @@ var
   i: Integer;
 begin
   for i := 0 to FItems.Count - 1 do
-    if CompareFilenames(FItems[i].FileName, AFileName) = 0 then
-      Exit(FItems[i]);
+    if CompareFilenames(Items[i].FileName, AFileName) = 0 then
+      Exit(Items[i]);
   Result := nil;
 end;
 
@@ -100,8 +98,8 @@ var
   i: Integer;
 begin
   for i := 0 to FItems.Count - 1 do
-    if FItems[i].Uri = AUri then
-      Exit(FItems[i]);
+    if Items[i].Uri = AUri then
+      Exit(Items[i]);
   Result := nil;
 end;
 
@@ -125,7 +123,7 @@ var
   i: Integer;
 begin
   for i := 0 to FItems.Count - 1 do
-    FItems[i].Opened := False;
+    Items[i].Opened := False;
 end;
 
 end.
