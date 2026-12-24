@@ -84,7 +84,7 @@ Opções:
 - Os fontes do Lazarus e do FPC não são verificados.
 - Se os pacotes que o projeto usa nunca foram compilados, pode aparecer "Can't find
   unit". Compile o projeto uma vez.
-- As mensagens aparecem em inglês.
+- As mensagens do compilador aparecem sempre em inglês.
 
 ## Problemas
 
@@ -101,12 +101,19 @@ src/
   Model/        diagnósticos, protocolo, processo do servidor, configurações
   View/         desenho no editor, dica, lista de erros, opções
   Controller/   eventos da IDE e opções do projeto
+languages/      traduções
 tests/          testes de unidade e teste visual do desenho
 ```
 
 Os testes ficam em `tests/Lsp4LazarusTests.lpi`. Os que usam o servidor precisam das
 variáveis de ambiente `LSP_TEST_SERVER` (caminho do `pasls`) e `PP` (caminho do `fpc`);
 sem elas, são ignorados.
+
+## Traduções
+
+O pacote segue o idioma da IDE: português do Brasil ou, nos outros idiomas, inglês. Para
+acrescentar um, copie `languages/Lsp4Lazarus.Model.Strings.pot` para
+`Lsp4Lazarus.Model.Strings.<idioma>.po`, por exemplo `.es.po`, e traduza.
 
 ## Feito com a ajuda de IA
 

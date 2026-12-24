@@ -14,7 +14,7 @@ uses
   IDEExternToolIntf, IDEOptionsIntf, IDEOptEditorIntf,
   Lsp4Lazarus.Model.Diagnostic, Lsp4Lazarus.Model.Document,
   Lsp4Lazarus.Model.Protocol, Lsp4Lazarus.Model.ServerProcess,
-  Lsp4Lazarus.Model.Settings, Lsp4Lazarus.View.EditorPainter,
+  Lsp4Lazarus.Model.Settings, Lsp4Lazarus.Model.Strings, Lsp4Lazarus.View.EditorPainter,
   Lsp4Lazarus.View.ErrorList, Lsp4Lazarus.View.Hint,
   Lsp4Lazarus.View.OptionsFrame, Lsp4Lazarus.Controller.Project;
 
@@ -87,18 +87,6 @@ const
 
 var
   OptionsFrameIndex: Integer = 900;
-
-resourcestring
-  rsMenuList = 'Erros do código (Lsp4Lazarus)';
-  rsMenuRestart = 'Lsp4Lazarus: reiniciar servidor';
-  rsStarting = 'Iniciando o servidor...';
-  rsReady = 'Servidor ativo';
-  rsDisabled = 'Desligado nas opções';
-  rsNotFound = 'Servidor pasls não encontrado: "%s". Compile o pasls ou informe o '
-    + 'caminho em Ferramentas > Opções > Ambiente > Lsp4Lazarus.';
-  rsCannotStart = 'Não foi possível iniciar o servidor: %s';
-  rsCrashed = 'O servidor parou %d vezes seguidas e foi desligado. Use '
-    + 'Ferramentas > Lsp4Lazarus: reiniciar servidor.';
 
 function EditorOf(ASource: TSourceEditorInterface): TCustomSynEdit;
 begin

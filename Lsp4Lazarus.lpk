@@ -65,7 +65,15 @@
         <Filename Value="src\Controller\Lsp4Lazarus.Controller.Project.pas"/>
         <UnitName Value="Lsp4Lazarus.Controller.Project"/>
       </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.Strings.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.Strings"/>
+      </Item>
     </Files>
+    <i18n>
+      <EnableI18N Value="True"/>
+      <OutDir Value="languages"/>
+    </i18n>
     <RequiredPkgs>
       <Item>
         <PackageName Value="IDEIntf"/>

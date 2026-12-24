@@ -8,7 +8,8 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, Spin, EditBtn,
-  IDEOptionsIntf, IDEOptEditorIntf, Lsp4Lazarus.Model.Settings;
+  IDEOptionsIntf, IDEOptEditorIntf, Lsp4Lazarus.Model.Settings,
+  Lsp4Lazarus.Model.Strings;
 
 type
   { TLspOptionsFrame }
@@ -39,17 +40,6 @@ var
 implementation
 
 {$R *.lfm}
-
-resourcestring
-  rsEnabled = 'Mostrar os erros enquanto digito';
-  rsMessages = 'Mostrar a mensagem no fim da linha';
-  rsLevel = 'Mostrar:';
-  rsLevelErrors = 'Só erros';
-  rsLevelWarnings = 'Erros e avisos';
-  rsLevelAll = 'Tudo, inclusive notas e dicas';
-  rsDelay = 'Pausa sem digitar antes de verificar (milissegundos):';
-  rsServer = 'Caminho do servidor (pasls):';
-  rsServerHint = 'Em branco: usa o pasls da pasta do pacote.';
 
 function TLspOptionsFrame.GetTitle: String;
 begin

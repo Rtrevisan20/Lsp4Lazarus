@@ -8,7 +8,8 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, ComCtrls, ExtCtrls,
-  Lsp4Lazarus.Model.Diagnostic, Lsp4Lazarus.Model.Document;
+  Lsp4Lazarus.Model.Diagnostic, Lsp4Lazarus.Model.Document,
+  Lsp4Lazarus.Model.Strings;
 
 const
   LspErrorListName = 'Lsp4LazarusErrorList';
@@ -39,17 +40,6 @@ implementation
 
 {$R *.lfm}
 
-resourcestring
-  rsCaption = 'Erros do código (Lsp4Lazarus)';
-  rsKind = 'Tipo';
-  rsFile = 'Arquivo';
-  rsLine = 'Linha';
-  rsMessage = 'Mensagem';
-  rsError = 'Erro';
-  rsWarning = 'Aviso';
-  rsNote = 'Nota';
-  rsHint = 'Dica';
-
 function SeverityName(ASeverity: TLspSeverity): string;
 begin
   case ASeverity of
@@ -64,7 +54,7 @@ end;
 constructor TLspErrorListForm.Create(TheOwner: TComponent);
 begin
   inherited Create(TheOwner);
-  Caption := rsCaption;
+  Caption := rsMenuList;
   lvErrors.Columns[0].Caption := rsKind;
   lvErrors.Columns[1].Caption := rsFile;
   lvErrors.Columns[2].Caption := rsLine;

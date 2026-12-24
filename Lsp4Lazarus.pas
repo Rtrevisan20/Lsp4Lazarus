@@ -13,7 +13,8 @@ uses
   Lsp4Lazarus.Model.Protocol, Lsp4Lazarus.Model.ServerProcess, 
   Lsp4Lazarus.Model.Settings, Lsp4Lazarus.Model.Document, 
   Lsp4Lazarus.View.ErrorList, Lsp4Lazarus.View.OptionsFrame, 
-  Lsp4Lazarus.View.Hint, Lsp4Lazarus.Controller.Project, LazarusPackageIntf;
+  Lsp4Lazarus.View.Hint, Lsp4Lazarus.Controller.Project, 
+  Lsp4Lazarus.Model.Strings, LazarusPackageIntf;
 
 implementation
 

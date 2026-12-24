@@ -1,0 +1,106 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: lsp4lazarus.model.strings.rscannotstart
+#, object-pascal-format
+msgid "Could not start the server: %s"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rscrashed
+#, object-pascal-format
+msgid "The server stopped %d times in a row and was turned off. Use Tools > Lsp4Lazarus: restart server."
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsdelay
+msgid "Pause in typing before checking (milliseconds):"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsdisabled
+msgid "Turned off in the options"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsenabled
+msgid "Show errors while typing"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rserror
+msgid "Error"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsfile
+msgid "File"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rshint
+msgid "Hint"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rskind
+msgid "Kind"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rslevel
+msgid "Show:"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rslevelall
+msgid "Everything, including notes and hints"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rslevelerrors
+msgid "Only errors"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rslevelwarnings
+msgid "Errors and warnings"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsline
+msgid "Line"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsmenulist
+msgid "Code errors (Lsp4Lazarus)"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsmenurestart
+msgid "Lsp4Lazarus: restart server"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsmessage
+msgid "Message"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsmessages
+msgid "Show the message at the end of the line"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsnote
+msgid "Note"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsnotfound
+#, object-pascal-format
+msgid "pasls server not found: \"%s\". Build pasls or set its path in Tools > Options > Environment > Lsp4Lazarus."
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsready
+msgid "Server running"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsserver
+msgid "Path of the server (pasls):"
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsserverhint
+msgid "Empty: uses the pasls in the folder of the package."
+msgstr ""
+
+#: lsp4lazarus.model.strings.rsstarting
+msgid "Starting the server..."
+msgstr ""
+
+#: lsp4lazarus.model.strings.rswarning
+msgid "Warning"
+msgstr ""
+

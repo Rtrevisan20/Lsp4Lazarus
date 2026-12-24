@@ -60,25 +60,22 @@ It's a console program: it doesn't open any window.
 
 Open a project that is saved to disk and type. The check runs after a short pause.
 
-The texts of the package are in Portuguese for now, so the captions are shown here as
-they appear in the IDE.
-
 | What | Where |
 |---|---|
 | Full message | Hold the mouse over the error |
-| List of errors of the open files | **View > Erros do código (Lsp4Lazarus)**; double-click to jump to the line |
-| Restart the server | **Tools > Lsp4Lazarus: reiniciar servidor** |
+| List of errors of the open files | **View > Code errors (Lsp4Lazarus)**; double-click to jump to the line |
+| Restart the server | **Tools > Lsp4Lazarus: restart server** |
 | Options | **Tools > Options > Environment > Lsp4Lazarus** |
 
 Options:
 
-| Option | Meaning | Default |
-|---|---|---|
-| Mostrar os erros enquanto digito | Show errors while typing | On |
-| Mostrar a mensagem no fim da linha | Show the message at the end of the line | On |
-| Mostrar | What to show: only errors, errors and warnings, or everything | Errors and warnings |
-| Pausa sem digitar antes de verificar | Pause in typing before checking | 500 ms |
-| Caminho do servidor | Path of the server | Empty: the `pasls` in the folder of the package |
+| Option | Default |
+|---|---|
+| Show errors while typing | On |
+| Show the message at the end of the line | On |
+| Show: only errors, errors and warnings, or everything | Errors and warnings |
+| Pause in typing before checking | 500 ms |
+| Path of the server | Empty: the `pasls` in the folder of the package |
 
 ## Limits
 
@@ -88,13 +85,13 @@ Options:
 - The sources of Lazarus and FPC are not checked.
 - If the packages used by the project were never compiled, "Can't find unit" may appear.
   Compile the project once.
-- The messages are always in English.
+- The compiler messages are always in English.
 
 ## Troubleshooting
 
 - **Nothing shows up:** open the list of errors. The status of the server is at the
   bottom.
-- **"Servidor pasls não encontrado" (server not found):** build `pasls` or set its path
+- **"pasls server not found":** build `pasls` or set its path
   in the options.
 - **An error that compiling doesn't report:** check that the file belongs to the project
   or to a package that is open or installed. That's where the compiler options come from.
@@ -107,12 +104,20 @@ src/
   Model/        diagnostics, protocol, server process, settings
   View/         painting in the editor, hint, list of errors, options
   Controller/   IDE events and project options
+languages/      translations
 tests/          unit tests and a visual test of the painting
 ```
 
 The tests are in `tests/Lsp4LazarusTests.lpi`. The ones that use the server need the
 environment variables `LSP_TEST_SERVER` (path of `pasls`) and `PP` (path of `fpc`);
 without them, they are skipped.
+
+## Translations
+
+The package follows the language of the IDE: Portuguese (Brazil) or, for any other
+language, English. To add one, copy `languages/Lsp4Lazarus.Model.Strings.pot` to
+`Lsp4Lazarus.Model.Strings.<language>.po`, for example `.de.po`, and translate it. Pull
+requests are welcome.
 
 ## Made with the help of AI
 
