@@ -1,0 +1,17 @@
+# Compilação
+lib/
+*.o
+*.ppu
+*.compiled
+*.rsj
+*.exe
+*.dll
+*.dbg
+
+# Lazarus
+backup/
+*.bak
+*.lps
+
+# Servidor: repositório separado (veja o README)
+/pascal-language-server/

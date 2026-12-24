@@ -1,0 +1,46 @@
+object LspErrorListForm: TLspErrorListForm
+  Left = 300
+  Height = 220
+  Top = 400
+  Width = 720
+  ClientHeight = 220
+  ClientWidth = 720
+  object lvErrors: TListView
+    Left = 0
+    Height = 196
+    Top = 0
+    Width = 720
+    Align = alClient
+    Columns = <    
+      item
+        Width = 60
+      end    
+      item
+        Width = 160
+      end    
+      item
+        Width = 60
+      end    
+      item
+        AutoSize = True
+        Width = 420
+      end>
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnDblClick = lvErrorsDblClick
+    OnKeyPress = lvErrorsKeyPress
+  end
+  object pnlStatus: TPanel
+    Left = 0
+    Height = 24
+    Top = 196
+    Width = 720
+    Align = alBottom
+    Alignment = taLeftJustify
+    BevelOuter = bvNone
+    BorderSpacing.Left = 6
+    TabOrder = 1
+  end
+end

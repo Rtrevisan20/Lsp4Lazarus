@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="Lsp4Lazarus"/>
+    <Type Value="DesignTime"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src;src\Model;src\View;src\Controller"/>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="Erros do compilador enquanto se digita, na IDE do Lazarus"/>
+    <License Value="GPL"/>
+    <Version Minor="1"/>
+    <Files>
+      <Item>
+        <Filename Value="src\Lsp4Lazarus.Reg.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="Lsp4Lazarus.Reg"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.Diagnostic.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.Diagnostic"/>
+      </Item>
+      <Item>
+        <Filename Value="src\View\Lsp4Lazarus.View.EditorPainter.pas"/>
+        <UnitName Value="Lsp4Lazarus.View.EditorPainter"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Controller\Lsp4Lazarus.Controller.Main.pas"/>
+        <UnitName Value="Lsp4Lazarus.Controller.Main"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.Protocol.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.Protocol"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.ServerProcess.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.ServerProcess"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.Settings.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.Settings"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Model\Lsp4Lazarus.Model.Document.pas"/>
+        <UnitName Value="Lsp4Lazarus.Model.Document"/>
+      </Item>
+      <Item>
+        <Filename Value="src\View\Lsp4Lazarus.View.ErrorList.pas"/>
+        <UnitName Value="Lsp4Lazarus.View.ErrorList"/>
+      </Item>
+      <Item>
+        <Filename Value="src\View\Lsp4Lazarus.View.OptionsFrame.pas"/>
+        <UnitName Value="Lsp4Lazarus.View.OptionsFrame"/>
+      </Item>
+      <Item>
+        <Filename Value="src\View\Lsp4Lazarus.View.Hint.pas"/>
+        <UnitName Value="Lsp4Lazarus.View.Hint"/>
+      </Item>
+      <Item>
+        <Filename Value="src\Controller\Lsp4Lazarus.Controller.Project.pas"/>
+        <UnitName Value="Lsp4Lazarus.Controller.Project"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="IDEIntf"/>
+      </Item>
+      <Item>
+        <PackageName Value="IdeConfig"/>
+      </Item>
+      <Item>
+        <PackageName Value="SynEdit"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+      <Item>
+        <PackageName Value="FCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>
