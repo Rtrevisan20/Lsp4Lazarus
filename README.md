@@ -108,3 +108,8 @@ tests/          testes de unidade e teste visual do desenho
 Os testes ficam em `tests/Lsp4LazarusTests.lpi`. Os que usam o servidor precisam das
 variáveis de ambiente `LSP_TEST_SERVER` (caminho do `pasls`) e `PP` (caminho do `fpc`);
 sem elas, são ignorados.
+
+## Licença
+
+O Lsp4Lazarus usa a licença [MIT](LICENSE). O servidor `pasls` é um programa separado,
+com licença própria (GPL-3.0).
