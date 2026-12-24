@@ -1,13 +1,12 @@
 # Lsp4Lazarus
 
+**Português** | [English](README.en.md)
+
 Mostra os erros do compilador no editor do Lazarus **enquanto você digita**, sem
 precisar compilar. O trecho errado fica sublinhado e a mensagem aparece no fim da
 própria linha:
 
-```pascal
-  i := 'abc';    Incompatible types: got "Constant String" expected "LongInt"
-       ~~~~~
-```
+![Os erros aparecem e somem enquanto o código é digitado](docs/images/demo.gif)
 
 A mensagem é só desenhada: nunca entra no seu código. Quando o erro é corrigido, ela
 some sozinha.
@@ -92,7 +91,7 @@ Opções:
 - **Nada aparece:** abra a lista de erros. O rodapé mostra a situação do servidor.
 - **"Servidor pasls não encontrado":** compile o `pasls` ou informe o caminho nas opções.
 - **Um erro que a compilação não acusa:** confira se o arquivo faz parte do projeto ou
-  do pacote. É de lá que vêm as opções de compilação.
+  de um pacote aberto ou instalado. É de lá que vêm as opções de compilação.
 
 ## Estrutura
 
